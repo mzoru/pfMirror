@@ -1,0 +1,103 @@
+name: Bug Report
+description: Report a malfunction in pfMirror
+title: "[BUG] "
+labels: ["bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your report. **Never paste private keys, passwords, or manifests containing sensitive host names.**
+        For security issues (signature, integrity checks, key handling), use the repository's private vulnerability reporting instead.
+
+  - type: checkboxes
+    id: pre-checks
+    attributes:
+      label: Pre-submission Checklist
+      options:
+        - label: I have searched existing issues.
+          required: true
+        - label: I am running FreeBSD 14.4 or later.
+          required: true
+        - label: This report contains no secrets or sensitive host data.
+          required: true
+
+  - type: dropdown
+    id: zone
+    attributes:
+      label: Where does the bug occur?
+      options:
+        - Connected zone (identification, download, build)
+        - Isolated zone (import, publication, pkg update)
+        - Transfer between zones
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Affected stage
+      multiple: true
+      options:
+        - Package identification (pkg query, dependencies, exclusions)
+        - Download & caching (signature, SHA-256, pkg audit, quarterly/latest)
+        - Repository build & transfer (n-2 rollback, pkg repo, signing, archive)
+        - Air-gapped import & update (integrity check, publication, pkg update/upgrade, logs)
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and the observed behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Command run: `...`
+        2. Parameters / flags: `...`
+        3. Transfer or import of the archive (if applicable)
+        4. Observed error
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / error output
+      description: Remove anything sensitive before pasting.
+      render: shell
+
+  - type: input
+    id: version
+    attributes:
+      label: pfMirror version
+      placeholder: e.g. tag or commit hash
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Output of `freebsd-version -ukr` and `pkg -v`, jail or host, branch used.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context & possible fix (optional)
